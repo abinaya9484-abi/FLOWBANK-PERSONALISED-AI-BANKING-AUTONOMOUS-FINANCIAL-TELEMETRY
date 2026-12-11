@@ -1,0 +1,109 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLOWBANK | Smart Dashboard</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="dashboard-page">
+
+<div class="sidebar">
+    <h2>FLOWBANK.</h2>
+    <p class="menu-title">MAIN MENU</p>
+    <a class="active" href="/dashboard">Dashboard</a>
+    <a href="#transactions">Transactions</a>
+    <a href="#analytics">Analytics</a>
+    <a href="#insights">AI Insights</a>
+    <a href="/">Logout</a>
+</div>
+
+<main class="main-content">
+
+    <header class="topbar">
+        <div>
+            <h2>Financial Overview</h2>
+            <p>Welcome back to your banking workspace.</p>
+        </div>
+        <span class="profile">AB</span>
+    </header>
+
+    <section class="balance-card">
+        <p>Total Available Balance</p>
+        <h1>₹2,45,800.00</h1>
+        <span>Demo account balance</span>
+    </section>
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <p>Total Income</p>
+            <h2>₹85,000</h2>
+            <small>Monthly demo data</small>
+        </div>
+
+        <div class="stat-card">
+            <p>Total Expenses</p>
+            <h2>₹32,500</h2>
+            <small>Monthly demo data</small>
+        </div>
+
+        <div class="stat-card">
+            <p>Total Savings</p>
+            <h2>₹52,500</h2>
+            <small>Monthly demo data</small>
+        </div>
+
+    </section>
+
+    <section id="insights" class="insight-card">
+        <h2>✦ AI Financial Insights</h2>
+        <p>
+            Your demo spending data indicates a positive
+            savings trend. Review your monthly expenses
+            to identify opportunities to save more.
+        </p>
+    </section>
+
+    <section id="transactions" class="transactions">
+        <h2>Recent Transactions</h2>
+
+        <table>
+            <tr>
+                <th>Description</th>
+                <th>Category</th>
+                <th>Amount</th>
+            </tr>
+
+            <tr>
+                <td>Salary Credit</td>
+                <td>Income</td>
+                <td class="positive">+₹50,000</td>
+            </tr>
+
+            <tr>
+                <td>Shopping</td>
+                <td>Expense</td>
+                <td class="negative">-₹5,000</td>
+            </tr>
+
+            <tr>
+                <td>Food & Dining</td>
+                <td>Expense</td>
+                <td class="negative">-₹2,500</td>
+            </tr>
+
+            <tr>
+                <td>Freelance Income</td>
+                <td>Income</td>
+                <td class="positive">+₹15,000</td>
+            </tr>
+        </table>
+    </section>
+
+</main>
+</body>
+</html>

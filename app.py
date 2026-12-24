@@ -857,7 +857,10 @@ def financial_health():
     )
 
 
+# INITIALIZE DATABASE
+init_db()
+
+
 # RUN APPLICATION
 if __name__ == "__main__":
-    init_db()
     app.run(debug=True)

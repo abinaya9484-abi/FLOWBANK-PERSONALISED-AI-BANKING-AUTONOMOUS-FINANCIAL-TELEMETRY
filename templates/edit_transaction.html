@@ -1,0 +1,94 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLOWBANK | Edit Transaction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>FLOWBANK.</h2>
+        <p class="menu-title">MAIN MENU</p>
+
+        <a href="/dashboard"><span>🏠</span> Dashboard</a>
+        <a href="/transactions" class="active"><span>💳</span> Transactions</a>
+        <a href="/analytics"><span>📊</span> Analytics</a>
+        <a href="/expense_breakdown"><span>📈</span> Expense Breakdown</a>
+        <a href="/budget"><span>💰</span> Budget Management</a>
+        <a href="/savings_goals"><span>🎯</span> Savings Goal Tracker</a>
+        <a href="/financial_health"><span>💚</span> Financial Health</a>
+        <a href="/spending_prediction"><span>🤖</span> Spending Prediction</a>
+        <a href="/insights"><span>✨</span> AI Insights</a>
+        <a href="/monthly_report"><span>📅</span> Monthly Report</a>
+        <a href="/"><span>🚪</span> Logout</a>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+
+        <div class="topbar">
+            <div>
+                <h2>Edit Transaction</h2>
+                <p>Update your financial transaction details.</p>
+            </div>
+            <span class="profile">AB</span>
+        </div>
+
+        <!-- EDIT FORM -->
+        <div class="analytics-card edit-transaction-card">
+
+            <h3>✏️ Transaction Details</h3>
+
+            <form method="POST" class="edit-transaction-form">
+
+                <label>Date</label>
+                <input type="date" name="date"
+                       value="{{ record[1] }}" required>
+
+                <label>Description</label>
+                <input type="text" name="description"
+                       value="{{ record[2] }}" required>
+
+                <label>Amount (₹)</label>
+                <input type="number" name="amount"
+                       value="{{ record[3] }}"
+                       min="0.01" step="0.01" required>
+
+                <label>Transaction Category</label>
+                <select name="category" required>
+                    <option value="Income"
+                    {% if record[5] == 'Income' %}selected{% endif %}>
+                        Income
+                    </option>
+
+                    <option value="Expense"
+                    {% if record[5] == 'Expense' %}selected{% endif %}>
+                        Expense
+                    </option>
+                </select>
+
+                <label>Expense Type</label>
+                <select name="expense_category" required>
+                    <option value="Food" {% if record[6] == 'Food' %}selected{% endif %}>Food</option>
+                    <option value="Shopping" {% if record[6] == 'Shopping' %}selected{% endif %}>Shopping</option>
+                    <option value="Travel" {% if record[6] == 'Travel' %}selected{% endif %}>Travel</option>
+                    <option value="Education" {% if record[6] == 'Education' %}selected{% endif %}>Education</option>
+                    <option value="Bills" {% if record[6] == 'Bills' %}selected{% endif %}>Bills</option>
+                    <option value="Other" {% if record[6] == 'Other' %}selected{% endif %}>Other</option>
+                </select>
+
+                <button type="submit">Update Transaction</button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

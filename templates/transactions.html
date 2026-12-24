@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLOWBANK | Transactions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="transactions-page">
+
+<div class="sidebar">
+
+    <h2>FLOWBANK.</h2>
+    <p class="menu-title">MAIN MENU</p>
+
+    <a href="/dashboard"><span>🏠</span> Dashboard</a>
+    <a class="active" href="/transactions"><span>💳</span> Transactions</a>
+    <a href="/analytics"><span>📊</span> Analytics</a>
+    <a href="/expense_breakdown"><span>📈</span> Expense Breakdown</a>
+    <a href="/budget"><span>💰</span> Budget Management</a>
+    <a href="/savings_goals"><span>🎯</span> Savings Goal Tracker</a>
+    <a href="/financial_health"><span>💚</span> Financial Health</a>
+    <a href="/spending_prediction"><span>🤖</span> Spending Prediction</a>
+    <a href="/insights"><span>✨</span> AI Insights</a>
+    <a href="/monthly_report"><span>📅</span> Monthly Report</a>
+    <a href="/"><span>🚪</span> Logout</a>
+
+</div>
+
+<main class="transactions-main">
+
+    <header class="topbar">
+        <div>
+            <h2>Transaction Management</h2>
+            <p>Add, search and manage your financial transactions.</p>
+        </div>
+        <span class="profile">AB</span>
+    </header>
+
+    <section class="transaction-welcome">
+        <h1>💳 Transactions</h1>
+        <p>Manage your income and expenses in one place.</p>
+    </section>
+
+    <section class="transaction-form-card">
+
+        <h2>➕ Add New Transaction</h2>
+
+        <form method="POST" action="/transactions" class="transaction-form">
+
+            <div class="transaction-field">
+                <label>Date</label>
+                <input type="date" name="date" required>
+            </div>
+
+            <div class="transaction-field">
+                <label>Description</label>
+                <input type="text" name="description"
+                       placeholder="Enter transaction description" required>
+            </div>
+
+            <div class="transaction-field">
+                <label>Amount (₹)</label>
+                <input type="number" name="amount"
+                       placeholder="Enter amount"
+                       min="0.01" step="0.01" required>
+            </div>
+
+            <div class="transaction-field">
+                <label>Transaction Category</label>
+                <select name="category" required>
+                    <option value="Income">Income</option>
+                    <option value="Expense">Expense</option>
+                </select>
+            </div>
+
+            <div class="transaction-field">
+                <label>Expense Type</label>
+                <select name="expense_category">
+                    <option value="Food">Food</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Travel">Travel</option>
+                    <option value="Education">Education</option>
+                    <option value="Bills">Bills</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <button type="submit">Add Transaction</button>
+
+        </form>
+
+    </section>
+
+    <section class="transaction-history-card">
+
+        <div class="transaction-heading">
+            <div>
+                <h2>Transaction History</h2>
+                <p>View and manage all your recorded transactions.</p>
+            </div>
+        </div>
+
+        <form method="GET" action="/transactions" class="transaction-search">
+
+            <input type="text" name="search"
+                   placeholder="🔍 Search transactions...">
+
+            <select name="category">
+                <option value="All">All Transactions</option>
+                <option value="Income">Income Only</option>
+                <option value="Expense">Expense Only</option>
+            </select>
+
+            <button type="submit">Search</button>
+
+        </form>
+
+        <div class="transaction-table-wrapper">
+
+            <table class="transaction-table">
+
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Description</th>
+                        <th>Amount</th>
+                        <th>Category</th>
+                        <th>Expense Type</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for record in records %}
+                    <tr>
+                        <td>{{ record[1] }}</td>
+                        <td>{{ record[2] }}</td>
+                        <td>₹{{ "%.2f"|format(record[3]) }}</td>
+                        <td>{{ record[5] }}</td>
+                        <td>{{ record[6] }}</td>
+                        <td>{{ record[4] }}</td>
+                        <td class="transaction-actions">
+                            <a href="{{ url_for('edit_transaction', id=record[0]) }}">Edit</a>
+                            |
+                            <a href="{{ url_for('delete_transaction', id=record[0]) }}"
+                               onclick="return confirm('Are you sure?')">Delete</a>
+                        </td>
+                    </tr>
+
+                    {% else %}
+                    <tr>
+                        <td colspan="7">No transactions available.</td>
+                    </tr>
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>

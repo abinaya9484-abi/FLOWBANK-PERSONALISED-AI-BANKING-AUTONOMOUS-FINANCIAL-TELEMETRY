@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLOWBANK | Savings Goal Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+<div class="sidebar">
+    <h2>FLOWBANK.</h2>
+    <p class="menu-title">MAIN MENU</p>
+
+    <a href="/dashboard"><span>🏠</span> Dashboard</a>
+    <a href="/transactions"><span>💳</span> Transactions</a>
+    <a href="/analytics"><span>📊</span> Analytics</a>
+    <a href="/expense_breakdown"><span>📈</span> Expense Breakdown</a>
+    <a href="/budget"><span>💰</span> Budget Management</a>
+    <a class="active" href="/savings_goals"><span>🎯</span> Savings Goal Tracker</a>
+    <a href="/financial_health"><span>💚</span> Financial Health</a>
+    <a href="/spending_prediction"><span>🤖</span> Spending Prediction</a>
+    <a href="/insights"><span>✨</span> AI Insights</a>
+    <a href="/monthly_report"><span>📅</span> Monthly Report</a>
+    <a href="/"><span>🚪</span> Logout</a>
+</div>
+
+<div class="main-content">
+
+    <div class="topbar">
+        <div>
+            <h2>Savings Goal Tracker</h2>
+            <p>Plan your future and achieve your financial goals.</p>
+        </div>
+        <span class="profile">AB</span>
+    </div>
+
+    <div class="page-heading">
+        <h1>🎯 Smart Savings Goal Tracker</h1>
+        <p>Track your financial goals and monitor your savings progress.</p>
+    </div>
+
+    <h2 class="savings-section-title">Smart Savings Summary</h2>
+
+    <div class="savings-goals-container">
+
+        <div class="savings-goal-card">
+            <p>Total Savings Goals</p>
+            <h2>{{ total_goals }}</h2>
+        </div>
+
+        <div class="savings-goal-card">
+            <p>Total Target Amount</p>
+            <h2>₹{{ "%.2f"|format(total_target) }}</h2>
+        </div>
+
+        <div class="savings-goal-card">
+            <p>Total Amount Saved</p>
+            <h2>₹{{ "%.2f"|format(total_saved) }}</h2>
+        </div>
+
+        <div class="savings-goal-card">
+            <p>Total Remaining Amount</p>
+            <h2>₹{{ "%.2f"|format(total_remaining) }}</h2>
+        </div>
+
+    </div>
+
+    <div class="savings-goal-card overall-savings-card">
+        <h2>📊 Overall Savings Progress</h2>
+
+        <div class="savings-progress-info">
+            <span>Overall Progress</span>
+            <span>{{ "%.1f"|format(overall_progress) }}%</span>
+        </div>
+
+        <div class="savings-progress">
+            <div class="savings-progress-fill"
+                 style="width: {{ [overall_progress, 100]|min }}%;">
+            </div>
+        </div>
+
+        <p>Keep saving consistently to achieve your financial goals.</p>
+    </div>
+
+    <div class="savings-goal-card create-savings-card">
+        <h2>➕ Create New Savings Goal</h2>
+        <p>Add a new target and start tracking your savings.</p>
+
+        <form method="POST" action="/savings_goals" class="savings-create-form">
+
+            <div class="savings-field">
+                <label>Goal Name</label>
+                <input type="text" name="goal_name"
+                       placeholder="Example: Laptop" required>
+            </div>
+
+            <div class="savings-field">
+                <label>Target Amount (₹)</label>
+                <input type="number" name="target_amount"
+                       min="1" step="0.01"
+                       placeholder="60000" required>
+            </div>
+
+            <div class="savings-field">
+                <label>Already Saved Amount (₹)</label>
+                <input type="number" name="saved_amount"
+                       min="0" step="0.01"
+                       value="0" required>
+            </div>
+
+            <button type="submit">+ Add Savings Goal</button>
+
+        </form>
+    </div>
+
+    <h2 class="savings-section-title">My Savings Goals</h2>
+
+    <div class="savings-goals-container">
+
+        {% for goal in goals %}
+
+        <div class="savings-goal-card individual-savings-card">
+
+            <h2>🎯 {{ goal[1] }}</h2>
+
+            <div class="goal-amount-details">
+                <p>Target Amount:
+                    <strong>₹{{ "%.2f"|format(goal[2]) }}</strong>
+                </p>
+
+                <p>Amount Saved:
+                    <strong>₹{{ "%.2f"|format(goal[3]) }}</strong>
+                </p>
+
+                <p>Remaining:
+                    <strong>₹{{ "%.2f"|format(goal[2] - goal[3]) }}</strong>
+                </p>
+            </div>
+
+            {% set percentage = (goal[3] / goal[2] * 100) if goal[2] > 0 else 0 %}
+
+            <div class="savings-progress-info">
+                <span>Goal Progress</span>
+                <span>{{ "%.1f"|format(percentage) }}%</span>
+            </div>
+
+            <div class="savings-progress">
+                <div class="savings-progress-fill"
+                     style="width: {{ [percentage, 100]|min }}%;">
+                </div>
+            </div>
+
+            {% if percentage >= 100 %}
+                <p class="goal-completed">✓ Goal Achieved!</p>
+            {% else %}
+                <p class="goal-active">● In Progress</p>
+            {% endif %}
+
+            <form method="POST"
+                  action="{{ url_for('update_savings_goal', id=goal[0]) }}"
+                  class="savings-update-form">
+
+                <label>Update Saved Amount (₹)</label>
+
+                <input type="number"
+                       name="saved_amount"
+                       min="0"
+                       max="{{ goal[2] }}"
+                       step="0.01"
+                       value="{{ goal[3] }}"
+                       required>
+
+                <button type="submit">Update Progress</button>
+
+            </form>
+
+            <form method="POST"
+                  action="{{ url_for('delete_savings_goal', id=goal[0]) }}"
+                  onsubmit="return confirm('Are you sure you want to delete this goal?');">
+
+                <button type="submit" class="delete-goal-button">
+                    Delete Goal
+                </button>
+
+            </form>
+
+        </div>
+
+        {% else %}
+
+        <div class="savings-goal-card">
+            <h2>No Savings Goals Yet</h2>
+            <p>Create your first savings goal to start tracking your progress!</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

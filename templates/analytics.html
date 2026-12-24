@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLOWBANK | Analytics</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+<div class="sidebar">
+
+    <h2>FLOWBANK.</h2>
+    <p class="menu-title">MAIN MENU</p>
+
+    <a href="/dashboard">🏠 Dashboard</a>
+    <a href="/transactions">💳 Transactions</a>
+    <a class="active" href="/analytics">📊 Analytics</a>
+    <a href="/expense_breakdown">📈 Expense Breakdown</a>
+    <a href="/budget">💰 Budget Management</a>
+    <a href="/savings_goals">🎯 Savings Goal Tracker</a>
+    <a href="/financial_health">💚 Financial Health</a>
+    <a href="/spending_prediction">🤖 Spending Prediction</a>
+    <a href="/insights">✨ AI Insights</a>
+    <a href="/monthly_report">📅 Monthly Report</a>
+    <a href="/">🚪 Logout</a>
+
+</div>
+
+<main class="main-content">
+
+    <header class="topbar">
+        <div>
+            <h2>Financial Analytics</h2>
+            <p>Analyse your overall financial performance.</p>
+        </div>
+        <span class="profile">AB</span>
+    </header>
+
+    <h1>📊 Financial Analytics Overview</h1>
+    <p>Your financial performance based on saved transactions.</p>
+
+    <section class="analytics-cards">
+
+        <div class="analytics-card">
+            <h3>💵 Total Income</h3>
+            <h2>₹{{ "%.2f"|format(income) }}</h2>
+            <p>All recorded income</p>
+        </div>
+
+        <div class="analytics-card">
+            <h3>💸 Total Expenses</h3>
+            <h2>₹{{ "%.2f"|format(expenses) }}</h2>
+            <p>All recorded expenses</p>
+        </div>
+
+        <div class="analytics-card">
+            <h3>🏦 Net Savings</h3>
+            <h2>₹{{ "%.2f"|format(savings) }}</h2>
+            <p>Income minus expenses</p>
+        </div>
+
+    </section>
+
+    <section class="insight-card">
+        <h2>✨ Financial Performance Summary</h2>
+        <p>
+            Your total income is ₹{{ "%.2f"|format(income) }}.
+            Your total expenses are ₹{{ "%.2f"|format(expenses) }}.
+            Your current net savings are ₹{{ "%.2f"|format(savings) }}.
+        </p>
+    </section>
+
+</main>
+
+</body>
+</html>

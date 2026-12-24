@@ -1,0 +1,78 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLOWBANK | AI Insights</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>FLOWBANK.</h2>
+        <p class="menu-title">MAIN MENU</p>
+
+        <a href="/dashboard"><span>🏠</span> Dashboard</a>
+        <a href="/transactions"><span>💳</span> Transactions</a>
+        <a href="/analytics"><span>📊</span> Analytics</a>
+        <a href="/expense_breakdown"><span>📈</span> Expense Breakdown</a>
+        <a href="/budget"><span>💰</span> Budget Management</a>
+        <a href="/savings_goals"><span>🎯</span> Savings Goal Tracker</a>
+        <a href="/financial_health"><span>💚</span> Financial Health</a>
+        <a href="/spending_prediction"><span>🤖</span> Spending Prediction</a>
+        <a href="/insights" class="active"><span>✨</span> AI Insights</a>
+        <a href="/monthly_report"><span>📅</span> Monthly Report</a>
+        <a href="/"><span>🚪</span> Logout</a>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+
+        <div class="topbar">
+            <div>
+                <h2>AI Financial Insights</h2>
+                <p>Personalised financial recommendations based on your transactions.</p>
+            </div>
+            <span class="profile">AB</span>
+        </div>
+
+        <!-- FINANCIAL SUMMARY -->
+        <div class="analytics-cards">
+
+            <div class="analytics-card">
+                <h3>Total Income</h3>
+                <h2>₹{{ "%.2f"|format(income) }}</h2>
+            </div>
+
+            <div class="analytics-card">
+                <h3>Total Expenses</h3>
+                <h2>₹{{ "%.2f"|format(expenses) }}</h2>
+            </div>
+
+            <div class="analytics-card">
+                <h3>Net Savings</h3>
+                <h2>₹{{ "%.2f"|format(savings) }}</h2>
+            </div>
+
+        </div>
+
+        <!-- AI RECOMMENDATION -->
+        <div class="analytics-card ai-insights-card">
+
+            <h3>Saving Rate</h3>
+            <h2>{{ "%.2f"|format(savings_rate) }}%</h2>
+
+            <div class="insights-divider"></div>
+
+            <h3>✨ AI Recommendation</h3>
+            <p>{{ recommendation }}</p>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

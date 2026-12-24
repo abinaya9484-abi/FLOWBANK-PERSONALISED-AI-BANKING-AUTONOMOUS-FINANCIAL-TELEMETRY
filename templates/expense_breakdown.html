@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLOWBANK | Expense Breakdown</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="dashboard-page">
+
+<div class="sidebar">
+    <h2>FLOWBANK.</h2>
+    <p class="menu-title">MAIN MENU</p>
+
+    <a href="/dashboard"><span>🏠</span> Dashboard</a>
+    <a href="/transactions"><span>💳</span> Transactions</a>
+    <a href="/analytics"><span>📊</span> Analytics</a>
+    <a class="active" href="/expense_breakdown"><span>📈</span> Expense Breakdown</a>
+    <a href="/budget"><span>💰</span> Budget Management</a>
+    <a href="/savings_goals"><span>🎯</span> Savings Goal Tracker</a>
+    <a href="/financial_health"><span>💚</span> Financial Health</a>
+    <a href="/spending_prediction"><span>🤖</span> Spending Prediction</a>
+    <a href="/insights"><span>✨</span> AI Insights</a>
+    <a href="/monthly_report"><span>📅</span> Monthly Report</a>
+    <a href="/"><span>🚪</span> Logout</a>
+</div>
+
+<div class="main-content">
+
+    <div class="topbar">
+        <div>
+            <h2>Expense Breakdown</h2>
+            <p>Understand where your money is being spent.</p>
+        </div>
+        <span class="profile">AB</span>
+    </div>
+
+    <div class="page-heading">
+        <h1>📈 Expense Breakdown</h1>
+        <p>Track your spending patterns and understand your expenses.</p>
+    </div>
+
+    <div class="summary-cards">
+
+        <div class="card">
+            <h3>Total Expenses</h3>
+            <h2>₹{{ "%.2f"|format(total_expenses) }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Highest Spending</h3>
+            <h2>{{ highest_category }}</h2>
+            <p>₹{{ "%.2f"|format(highest_amount) }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Spending Percentage</h3>
+            <h2>
+                {% if total_expenses > 0 %}
+                    {{ "%.1f"|format((highest_amount / total_expenses) * 100) }}%
+                {% else %}
+                    0%
+                {% endif %}
+            </h2>
+            <p>Highest category share</p>
+        </div>
+
+    </div>
+
+    <div class="charts-container">
+
+        <div class="card chart-card">
+            <h2>Expense Distribution</h2>
+            <canvas id="expensePieChart"></canvas>
+        </div>
+
+        <div class="card chart-card">
+            <h2>Category Comparison</h2>
+            <canvas id="expenseBarChart"></canvas>
+        </div>
+
+    </div>
+
+    <div class="card spending-summary">
+        <h2>✨ Smart Spending Summary</h2>
+
+        {% if total_expenses > 0 %}
+            <p>Your highest spending category is
+                <strong>{{ highest_category }}</strong>,
+                with an expense of
+                <strong>₹{{ "%.2f"|format(highest_amount) }}</strong>.
+            </p>
+            <p>Review this category to identify possible savings.</p>
+        {% else %}
+            <p>No expense records available. Add an expense to view your spending analysis.</p>
+        {% endif %}
+    </div>
+
+    <div class="card category-details">
+        <h2>📋 Category Details</h2>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Expense Category</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for category, amount in category_data %}
+                    <tr>
+                        <td>{{ category }}</td>
+                        <td>₹{{ "%.2f"|format(amount) }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="2">No expense records found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<script>
+const labels = {{ category_data | map('first') | list | tojson }};
+const amounts = {{ category_data | map('last') | list | tojson }};
+
+new Chart(document.getElementById('expensePieChart'), {
+    type: 'doughnut',
+    data: {
+        labels: labels,
+        datasets: [{
+            data: amounts,
+            backgroundColor: [
+                '#6366f1',
+                '#22c55e',
+                '#f59e0b',
+                '#ec4899',
+                '#06b6d4',
+                '#a855f7'
+            ]
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: true,
+        plugins: {
+            legend: {
+                position: 'bottom'
+            }
+        }
+    }
+});
+
+new Chart(document.getElementById('expenseBarChart'), {
+    type: 'bar',
+    data: {
+        labels: labels,
+        datasets: [{
+            label: 'Expense Amount (₹)',
+            data: amounts,
+            backgroundColor: '#6366f1',
+            borderRadius: 8
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: true,
+        plugins: {
+            legend: {
+                display: true
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true
+            }
+        }
+    }
+});
+</script>
+
+</body>
+</html>

@@ -1,109 +1,352 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FLOWBANK | Smart Dashboard</title>
-    <link rel="stylesheet"
-    href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
+
 <body class="dashboard-page">
 
+<!-- SIDEBAR -->
 <div class="sidebar">
+
     <h2>FLOWBANK.</h2>
     <p class="menu-title">MAIN MENU</p>
-    <a class="active" href="/dashboard">Dashboard</a>
-    <a href="#transactions">Transactions</a>
-    <a href="#analytics">Analytics</a>
-    <a href="#insights">AI Insights</a>
-    <a href="/">Logout</a>
+
+    <a class="active" href="/dashboard"><span>🏠</span> Dashboard</a>
+    <a href="/transactions"><span>💳</span> Transactions</a>
+    <a href="/analytics"><span>📊</span> Analytics</a>
+    <a href="/expense_breakdown"><span>📈</span> Expense Breakdown</a>
+    <a href="/budget"><span>💰</span> Budget Management</a>
+    <a href="/savings_goals"><span>🎯</span> Savings Goal Tracker</a>
+    <a href="/financial_health"><span>💚</span> Financial Health</a>
+    <a href="/spending_prediction"><span>🤖</span> Spending Prediction</a>
+    <a href="/insights"><span>✨</span> AI Insights</a>
+    <a href="/monthly_report"><span>📅</span> Monthly Report</a>
+    <a href="/"><span>🚪</span> Logout</a>
+
 </div>
 
+<!-- MAIN CONTENT -->
 <main class="main-content">
 
+    <!-- TOPBAR -->
     <header class="topbar">
+
         <div>
             <h2>Financial Overview</h2>
             <p>Welcome back to your banking workspace.</p>
+            <p id="liveDateTime" class="live-datetime"></p>
         </div>
-        <span class="profile">AB</span>
+
+        <div class="topbar-actions">
+
+            <button class="notification-btn"
+                    type="button"
+                    onclick="showNotification()"
+                    title="Notifications">
+                🔔
+                <span class="notification-dot"></span>
+            </button>
+
+            <div class="profile-section">
+                <span class="profile">AB</span>
+                <div>
+                    <strong>Abinaya</strong>
+                    <small>Personal Account</small>
+                </div>
+            </div>
+
+        </div>
+
     </header>
 
+    <!-- AVAILABLE BALANCE -->
     <section class="balance-card">
         <p>Total Available Balance</p>
         <h1>₹2,45,800.00</h1>
         <span>Demo account balance</span>
     </section>
 
+    <!-- FINANCIAL HEALTH -->
+    <section class="insight-card">
+
+        <h2>💚 Smart Financial Health Score</h2>
+
+        <div style="text-align:center; padding:20px;">
+
+            <h1 style="font-size:55px; color:#22c55e;">
+                {{ health_score }}<span style="font-size:22px;">/100</span>
+            </h1>
+
+            <h3>{{ health_status }}</h3>
+            <p>Your financial performance overview.</p>
+
+            <a href="/financial_health">
+                View Detailed Financial Health →
+            </a>
+
+        </div>
+    </section>
+
+    <!-- SPENDING PREDICTION -->
+    <section class="insight-card">
+
+        <h2>🤖 AI Smart Spending Prediction</h2>
+
+        <p>Estimated Next Month Expenses</p>
+
+        <h1 style="font-size:35px; color:#22c55e;">
+            ₹{{ "%.2f"|format(predicted_expense) }}
+        </h1>
+
+        <p>Based on your recorded monthly expense history.</p>
+
+        <a href="/spending_prediction">
+            View Spending Analysis →
+        </a>
+
+    </section>
+
+    <!-- QUICK ACTIONS -->
+    <section class="quick-actions-section">
+
+        <h2>⚡ Quick Actions</h2>
+        <p>Manage your financial activities easily.</p>
+
+        <div class="quick-actions-grid">
+
+            <a href="/transactions" class="quick-action-card">
+                <span>➕</span>
+                <h3>Add Transaction</h3>
+                <p>Record income and expenses.</p>
+            </a>
+
+            <a href="/analytics" class="quick-action-card">
+                <span>📊</span>
+                <h3>View Analytics</h3>
+                <p>Analyse financial performance.</p>
+            </a>
+
+            <a href="/expense_breakdown" class="quick-action-card">
+                <span>📈</span>
+                <h3>Expense Breakdown</h3>
+                <p>Track category-wise spending.</p>
+            </a>
+
+            <a href="/budget" class="quick-action-card">
+                <span>💰</span>
+                <h3>Budget Management</h3>
+                <p>Manage monthly budgets.</p>
+            </a>
+
+            <a href="/savings_goals" class="quick-action-card">
+                <span>🎯</span>
+                <h3>Savings Goals</h3>
+                <p>Track your savings targets.</p>
+            </a>
+
+            <a href="/financial_health" class="quick-action-card">
+                <span>💚</span>
+                <h3>Financial Health</h3>
+                <p>Check your health score.</p>
+            </a>
+
+            <a href="/monthly_report" class="quick-action-card">
+                <span>📅</span>
+                <h3>Monthly Report</h3>
+                <p>Review monthly transactions.</p>
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- FINANCIAL SUMMARY -->
     <section class="stats">
 
         <div class="stat-card">
-            <p>Total Income</p>
-            <h2>₹85,000</h2>
-            <small>Monthly demo data</small>
+            <p>💵 Total Income</p>
+            <h2>₹{{ "%.2f"|format(income) }}</h2>
+            <small>All recorded transactions</small>
         </div>
 
         <div class="stat-card">
-            <p>Total Expenses</p>
-            <h2>₹32,500</h2>
-            <small>Monthly demo data</small>
+            <p>💸 Total Expenses</p>
+            <h2>₹{{ "%.2f"|format(expenses) }}</h2>
+            <small>All recorded transactions</small>
         </div>
 
         <div class="stat-card">
-            <p>Total Savings</p>
-            <h2>₹52,500</h2>
-            <small>Monthly demo data</small>
+            <p>🏦 Total Savings</p>
+            <h2>₹{{ "%.2f"|format(savings) }}</h2>
+            <small>Income minus expenses</small>
         </div>
 
     </section>
 
-    <section id="insights" class="insight-card">
-        <h2>✦ AI Financial Insights</h2>
+    <!-- MONTHLY BUDGET -->
+    <section class="budget-overview">
+
+        <div class="budget-heading">
+            <div>
+                <h2>💰 Monthly Budget Overview</h2>
+                <p>Track your current month's spending.</p>
+            </div>
+
+            <a href="/budget">Manage Budget →</a>
+        </div>
+
+        <div class="budget-stats">
+
+            <div>
+                <p>Monthly Budget</p>
+                <h2>₹{{ "%.2f"|format(budget_amount) }}</h2>
+            </div>
+
+            <div>
+                <p>Amount Spent</p>
+                <h2>₹{{ "%.2f"|format(monthly_expenses) }}</h2>
+            </div>
+
+            <div>
+                <p>Remaining Budget</p>
+                <h2>₹{{ "%.2f"|format(remaining_budget) }}</h2>
+            </div>
+
+        </div>
+
+        <div class="budget-progress-info">
+            <span>Budget Usage</span>
+            <strong>{{ "%.1f"|format(budget_percentage) }}%</strong>
+        </div>
+
+        <div class="budget-progress">
+            <div class="budget-progress-fill"
+                 style="width: {{ [budget_percentage, 100]|min }}%;">
+            </div>
+        </div>
+
+        <p class="budget-status">{{ budget_status }}</p>
+
+        {% if budget_amount <= 0 %}
+            <a href="/budget">Set Your Monthly Budget →</a>
+        {% elif budget_percentage >= 100 %}
+            <p class="budget-warning">
+                Your monthly budget has been exceeded!
+            </p>
+        {% elif budget_percentage >= 80 %}
+            <p class="budget-warning">
+                Warning! You have used 80% or more of your budget.
+            </p>
+        {% endif %}
+
+    </section>
+
+    <!-- AI INSIGHTS -->
+    <section class="insight-card">
+
+        <h2>✨ AI Financial Insights</h2>
+
         <p>
-            Your demo spending data indicates a positive
-            savings trend. Review your monthly expenses
-            to identify opportunities to save more.
+            Your financial data can help you understand
+            spending patterns and identify saving opportunities.
         </p>
+
+        <a href="/insights">Explore AI Insights →</a>
+
     </section>
 
-    <section id="transactions" class="transactions">
-        <h2>Recent Transactions</h2>
+    <!-- RECENT TRANSACTIONS -->
+    <section class="transactions">
 
-        <table>
-            <tr>
-                <th>Description</th>
-                <th>Category</th>
-                <th>Amount</th>
-            </tr>
+        <h2>🧾 Recent Transactions</h2>
 
-            <tr>
-                <td>Salary Credit</td>
-                <td>Income</td>
-                <td class="positive">+₹50,000</td>
-            </tr>
+        <div style="overflow-x:auto;">
 
-            <tr>
-                <td>Shopping</td>
-                <td>Expense</td>
-                <td class="negative">-₹5,000</td>
-            </tr>
+            <table>
 
-            <tr>
-                <td>Food & Dining</td>
-                <td>Expense</td>
-                <td class="negative">-₹2,500</td>
-            </tr>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Description</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
 
-            <tr>
-                <td>Freelance Income</td>
-                <td>Income</td>
-                <td class="positive">+₹15,000</td>
-            </tr>
-        </table>
+                <tbody>
+
+                    {% for record in records %}
+                    <tr>
+                        <td>{{ record[1] }}</td>
+                        <td>{{ record[2] }}</td>
+                        <td>₹{{ "%.2f"|format(record[3]) }}</td>
+                        <td>{{ record[4] }}</td>
+                    </tr>
+
+                    {% else %}
+                    <tr>
+                        <td colspan="4">No transactions available.</td>
+                    </tr>
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <a href="/transactions">View All Transactions →</a>
+
     </section>
+
+    <!-- FOOTER -->
+    <footer class="dashboard-footer">
+        <p>FLOWBANK | PERSONALISED AI BANKING & AUTONOMOUS FINANCIAL TELEMETRY</p>
+        <p>© 2026 FLOWBANK. All Rights Reserved.</p>
+    </footer>
 
 </main>
+
+<!-- LIVE DATE AND TIME + NOTIFICATIONS -->
+<script>
+
+function updateDateTime() {
+
+    const now = new Date();
+
+    const date = now.toLocaleDateString("en-IN", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+    });
+
+    const time = now.toLocaleTimeString("en-IN");
+
+    document.getElementById("liveDateTime").textContent =
+        date + " | " + time;
+
+}
+
+updateDateTime();
+setInterval(updateDateTime, 1000);
+
+function showNotification() {
+
+    alert(
+        "FLOWBANK Notifications\n\n" +
+        "You are all caught up!\n" +
+        "No new notifications available."
+    );
+
+}
+
+</script>
+
 </body>
 </html>

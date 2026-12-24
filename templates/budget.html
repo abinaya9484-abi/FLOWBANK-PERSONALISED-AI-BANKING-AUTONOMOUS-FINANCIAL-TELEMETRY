@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLOWBANK | Budget Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+<div class="sidebar">
+    <h2>FLOWBANK.</h2>
+    <p class="menu-title">MAIN MENU</p>
+
+    <a href="/dashboard"><span>🏠</span> Dashboard</a>
+    <a href="/transactions"><span>💳</span> Transactions</a>
+    <a href="/analytics"><span>📊</span> Analytics</a>
+    <a href="/expense_breakdown"><span>📈</span> Expense Breakdown</a>
+    <a class="active" href="/budget"><span>💰</span> Budget Management</a>
+    <a href="/savings_goals"><span>🎯</span> Savings Goal Tracker</a>
+    <a href="/financial_health"><span>💚</span> Financial Health</a>
+    <a href="/spending_prediction"><span>🤖</span> Spending Prediction</a>
+    <a href="/insights"><span>✨</span> AI Insights</a>
+    <a href="/monthly_report"><span>📅</span> Monthly Report</a>
+    <a href="/"><span>🚪</span> Logout</a>
+</div>
+
+<div class="main-content">
+
+    <div class="topbar">
+        <div>
+            <h2>Budget Management</h2>
+            <p>Plan your monthly expenses and control spending.</p>
+        </div>
+        <span class="profile">AB</span>
+    </div>
+
+    <div class="page-heading">
+        <h1>💰 Budget Management</h1>
+        <p>Set your monthly budget and monitor your spending.</p>
+    </div>
+
+    <div class="summary-cards">
+
+        <div class="card">
+            <h3>Monthly Budget</h3>
+            <h2>₹{{ "%.2f"|format(budget_amount) }}</h2>
+            <p>Your planned monthly spending limit</p>
+        </div>
+
+        <div class="card">
+            <h3>Amount Spent</h3>
+            <h2>₹{{ "%.2f"|format(monthly_expenses) }}</h2>
+            <p>Your total monthly expenses</p>
+        </div>
+
+        <div class="card">
+            <h3>Remaining Budget</h3>
+            <h2>₹{{ "%.2f"|format(remaining_budget) }}</h2>
+            <p>Available budget balance</p>
+        </div>
+
+    </div>
+
+    <div class="card budget-form-card">
+        <h2>➕ Set Monthly Budget</h2>
+        <p>Choose a month and enter your budget limit.</p>
+
+        <form method="POST" action="/budget" class="budget-form">
+
+            <div class="budget-field">
+                <label>Select Month</label>
+                <input
+                    type="month"
+                    name="month"
+                    value="{{ month }}"
+                    required
+                >
+            </div>
+
+            <div class="budget-field">
+                <label>Budget Amount (₹)</label>
+                <input
+                    type="number"
+                    name="amount"
+                    min="1"
+                    step="0.01"
+                    placeholder="Enter your monthly budget"
+                    required
+                >
+            </div>
+
+            <button type="submit">Save Budget</button>
+
+        </form>
+    </div>
+
+    <div class="card budget-progress-card">
+        <h2>📊 Budget Progress</h2>
+
+        <div class="budget-progress-heading">
+            <h3>{{ "%.1f"|format(spending_percentage) }}% Spent</h3>
+            <span>{{ budget_status }}</span>
+        </div>
+
+        <div class="budget-progress">
+            <div class="budget-progress-fill"
+                 style="width: {{ [spending_percentage, 100]|min }}%;">
+            </div>
+        </div>
+
+        {% if spending_percentage >= 100 and budget_amount > 0 %}
+            <p class="budget-warning">
+                ⚠️ Your monthly budget has been exceeded!
+            </p>
+        {% elif spending_percentage >= 80 and budget_amount > 0 %}
+            <p class="budget-warning">
+                ⚠️ Warning! You have used 80% or more of your budget.
+            </p>
+        {% elif budget_amount > 0 %}
+            <p class="budget-success">
+                Your spending is within your monthly budget.
+            </p>
+        {% else %}
+            <p class="budget-info">
+                Set a monthly budget to start tracking your progress.
+            </p>
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

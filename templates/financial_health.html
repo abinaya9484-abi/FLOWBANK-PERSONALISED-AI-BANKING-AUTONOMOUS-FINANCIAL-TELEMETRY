@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLOWBANK | Financial Health</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+<div class="sidebar">
+    <h2>FLOWBANK.</h2>
+    <p class="menu-title">MAIN MENU</p>
+
+    <a href="/dashboard"><span>🏠</span> Dashboard</a>
+    <a href="/transactions"><span>💳</span> Transactions</a>
+    <a href="/analytics"><span>📊</span> Analytics</a>
+    <a href="/expense_breakdown"><span>📈</span> Expense Breakdown</a>
+    <a href="/budget"><span>💰</span> Budget Management</a>
+    <a href="/savings_goals"><span>🎯</span> Savings Goal Tracker</a>
+    <a class="active" href="/financial_health"><span>💚</span> Financial Health</a>
+    <a href="/spending_prediction"><span>🤖</span> Spending Prediction</a>
+    <a href="/insights"><span>✨</span> AI Insights</a>
+    <a href="/monthly_report"><span>📅</span> Monthly Report</a>
+    <a href="/"><span>🚪</span> Logout</a>
+</div>
+
+<div class="main-content">
+
+    <div class="topbar">
+        <div>
+            <h2>Financial Health Overview</h2>
+            <p>Monitor your financial performance and stability.</p>
+        </div>
+        <span class="profile">AB</span>
+    </div>
+
+    <div class="page-heading">
+        <h1>💚 AI Financial Health Score</h1>
+        <p>Understand your overall financial performance.</p>
+    </div>
+
+    <div class="financial-health-main-card">
+
+        <div class="health-score-circle">
+            <h1>{{ score }}</h1>
+            <span>/100</span>
+        </div>
+
+        <h2>Overall Financial Health</h2>
+
+        <h3 class="health-status">{{ health_status }}</h3>
+
+        <p>{{ health_message }}</p>
+
+    </div>
+
+    <h2 class="health-section-title">Financial Performance Analysis</h2>
+
+    <div class="savings-goals-container">
+
+        <div class="savings-goal-card health-score-card">
+            <span class="health-icon">💰</span>
+            <h2>Savings Performance</h2>
+            <h3>{{ savings_score }}/25</h3>
+            <div class="health-mini-progress">
+                <div style="width: {{ savings_score * 4 }}%;"></div>
+            </div>
+            <p>Based on your savings rate.</p>
+        </div>
+
+        <div class="savings-goal-card health-score-card">
+            <span class="health-icon">📉</span>
+            <h2>Expense Control</h2>
+            <h3>{{ expense_score }}/25</h3>
+            <div class="health-mini-progress">
+                <div style="width: {{ expense_score * 4 }}%;"></div>
+            </div>
+            <p>Based on your income and expenses.</p>
+        </div>
+
+        <div class="savings-goal-card health-score-card">
+            <span class="health-icon">📊</span>
+            <h2>Budget Management</h2>
+            <h3>{{ budget_score }}/25</h3>
+            <div class="health-mini-progress">
+                <div style="width: {{ budget_score * 4 }}%;"></div>
+            </div>
+            <p>Based on your monthly budget usage.</p>
+        </div>
+
+        <div class="savings-goal-card health-score-card">
+            <span class="health-icon">🛡️</span>
+            <h2>Financial Stability</h2>
+            <h3>{{ stability_score }}/25</h3>
+            <div class="health-mini-progress">
+                <div style="width: {{ stability_score * 4 }}%;"></div>
+            </div>
+            <p>Based on your income and savings.</p>
+        </div>
+
+    </div>
+
+    <div class="savings-goal-card health-suggestion-card">
+        <h2>✨ Smart Improvement Suggestions</h2>
+        <p>{{ suggestion }}</p>
+    </div>
+
+</div>
+
+</body>
+</html>

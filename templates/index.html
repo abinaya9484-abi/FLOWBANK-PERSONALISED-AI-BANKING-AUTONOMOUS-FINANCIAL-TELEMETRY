@@ -1,33 +1,173 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>FLOWBANK | AI Banking</title>
+
     <link rel="stylesheet"
     href="{{ url_for('static', filename='css/style.css') }}">
 </head>
-<body>
 
-    <nav>
-        <h2>FLOWBANK.</h2>
-        <a href="/dashboard">Dashboard</a>
+<body class="flowbank-home">
+
+    <!-- NAVIGATION -->
+    <nav class="home-navbar">
+        <h2>FLOWBANK<span>.</span></h2>
+
+        <div class="home-nav-links">
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="/dashboard" class="nav-dashboard">Dashboard</a>
+        </div>
     </nav>
 
-    <section class="hero">
-        <h1>Banking Beyond <span>Limits.</span></h1>
+    <!-- HERO SECTION -->
+    <section class="home-hero" id="home">
 
-        <p>
-            Experience intelligent banking with AI-powered
-            financial insights and personalised analytics.
-        </p>
+        <div class="hero-content">
 
-        <a href="/dashboard" class="btn">
-            Explore Banking →
-        </a>
+            <span class="hero-tag">PERSONALISED AI BANKING PLATFORM</span>
+
+            <h1>
+                Banking Beyond
+                <span>Limits.</span>
+            </h1>
+
+            <p>
+                Experience smarter financial management with
+                AI-powered insights, real-time expense tracking,
+                intelligent predictions and personalised
+                financial analytics.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="/dashboard" class="home-primary-btn">
+                    Explore Banking →
+                </a>
+
+                <a href="#features" class="home-secondary-btn">
+                    Discover Features
+                </a>
+            </div>
+
+            <div class="hero-highlights">
+                <div>
+                    <h3>AI</h3>
+                    <p>Smart Insights</p>
+                </div>
+
+                <div>
+                    <h3>24/7</h3>
+                    <p>Financial Tracking</p>
+                </div>
+
+                <div>
+                    <h3>100%</h3>
+                    <p>Personalised View</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="hero-visual">
+            <div class="banking-glow"></div>
+
+            <div class="hero-bank-card">
+                <div class="bank-card-top">
+                    <h3>FLOWBANK.</h3>
+                    <span>✦</span>
+                </div>
+
+                <p class="bank-card-label">SMART FINANCIAL MANAGEMENT</p>
+
+                <h2>Bank Smarter.</h2>
+                <h2>Live Better.</h2>
+
+                <div class="bank-card-bottom">
+                    <span>AI POWERED</span>
+                    <span>FLOWBANK</span>
+                </div>
+            </div>
+
+            <div class="floating-icon icon-one">📊</div>
+            <div class="floating-icon icon-two">🤖</div>
+            <div class="floating-icon icon-three">💰</div>
+        </div>
+
     </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="home-features" id="features">
+
+        <div class="features-heading">
+            <span>OUR CAPABILITIES</span>
+            <h2>Intelligence Behind Every Transaction</h2>
+            <p>
+                Manage, monitor and improve your financial journey
+                through one intelligent platform.
+            </p>
+        </div>
+
+        <div class="home-feature-grid">
+
+            <div class="home-feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Financial Analytics</h3>
+                <p>Monitor income, expenses and savings through clear financial summaries.</p>
+            </div>
+
+            <div class="home-feature-card">
+                <div class="feature-icon">🤖</div>
+                <h3>AI Spending Prediction</h3>
+                <p>Estimate future expenses using your recorded monthly spending history.</p>
+            </div>
+
+            <div class="home-feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>Budget Management</h3>
+                <p>Track your monthly budget and monitor your remaining balance.</p>
+            </div>
+
+            <div class="home-feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Savings Goals</h3>
+                <p>Set financial targets and track your savings progress.</p>
+            </div>
+
+            <div class="home-feature-card">
+                <div class="feature-icon">💚</div>
+                <h3>Financial Health</h3>
+                <p>Understand your financial performance with a health score.</p>
+            </div>
+
+            <div class="home-feature-card">
+                <div class="feature-icon">✨</div>
+                <h3>Smart Insights</h3>
+                <p>Get personalised recommendations based on your financial activity.</p>
+            </div>
+
+        </div>
+
+        <div class="home-cta">
+            <h2>Your Financial Journey Starts Here.</h2>
+            <p>Take control of your money with FLOWBANK.</p>
+
+            <a href="/dashboard" class="home-primary-btn">
+                Go to Dashboard →
+            </a>
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="home-footer">
+        <h3>FLOWBANK.</h3>
+        <p>PERSONALISED AI BANKING & AUTONOMOUS FINANCIAL TELEMETRY</p>
+        <p>© 2026 FLOWBANK. All Rights Reserved.</p>
+    </footer>
 
 </body>
 </html>

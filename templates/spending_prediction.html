@@ -1,0 +1,107 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLOWBANK | Spending Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>FLOWBANK.</h2>
+        <p class="menu-title">MAIN MENU</p>
+
+        <a href="/dashboard"><span>🏠</span> Dashboard</a>
+        <a href="/transactions"><span>💳</span> Transactions</a>
+        <a href="/analytics"><span>📊</span> Analytics</a>
+        <a href="/expense_breakdown"><span>📈</span> Expense Breakdown</a>
+        <a href="/budget"><span>💰</span> Budget Management</a>
+        <a href="/savings_goals"><span>🎯</span> Savings Goal Tracker</a>
+        <a href="/financial_health"><span>💚</span> Financial Health</a>
+        <a href="/spending_prediction" class="active"><span>🤖</span> Spending Prediction</a>
+        <a href="/insights"><span>✨</span> AI Insights</a>
+        <a href="/monthly_report"><span>📅</span> Monthly Report</a>
+        <a href="/"><span>🚪</span> Logout</a>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+
+        <div class="topbar">
+            <div>
+                <h2>AI Smart Spending Prediction</h2>
+                <p>Analyze your past expenses and estimate your future spending.</p>
+            </div>
+            <span class="profile">AB</span>
+        </div>
+
+        <!-- PREDICTION SUMMARY -->
+        <div class="savings-goals-container">
+
+            <div class="savings-goal-card">
+                <p>Predicted Next Month Expense</p>
+                <h2>₹{{ "%.2f"|format(predicted_expense) }}</h2>
+            </div>
+
+            <div class="savings-goal-card">
+                <p>Average Monthly Expense</p>
+                <h2>₹{{ "%.2f"|format(average_expense) }}</h2>
+            </div>
+
+            <div class="savings-goal-card">
+                <p>Spending Trend</p>
+                <h2>{{ spending_trend }}</h2>
+            </div>
+
+        </div>
+
+        <!-- MONTHLY EXPENSE HISTORY -->
+        <div class="savings-goal-card prediction-history">
+
+            <h2>Monthly Spending History</h2>
+
+            {% if monthly_data %}
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Month</th>
+                            <th>Total Expenses</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for item in monthly_data %}
+                        <tr>
+                            <td>{{ item[0] }}</td>
+                            <td>₹{{ "%.2f"|format(item[1]) }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+                <p>No expense history available yet.</p>
+            {% endif %}
+
+        </div>
+
+        <!-- SMART RECOMMENDATION -->
+        <div class="savings-goal-card prediction-recommendation">
+            <h2>✨ Smart Spending Recommendation</h2>
+            <p>{{ recommendation }}</p>
+        </div>
+
+        <p class="prediction-note">
+            Note: Prediction is based on the average of up to three
+            recorded expense months. It is an estimate, not a guarantee.
+        </p>
+
+    </div>
+
+</body>
+</html>

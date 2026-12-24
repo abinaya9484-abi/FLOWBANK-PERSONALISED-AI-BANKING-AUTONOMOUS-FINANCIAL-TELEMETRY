@@ -1,0 +1,80 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLOWBANK | Monthly Report</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>FLOWBANK.</h2>
+        <p class="menu-title">MAIN MENU</p>
+
+        <a href="/dashboard"><span>🏠</span> Dashboard</a>
+        <a href="/transactions"><span>💳</span> Transactions</a>
+        <a href="/analytics"><span>📊</span> Analytics</a>
+        <a href="/expense_breakdown"><span>📈</span> Expense Breakdown</a>
+        <a href="/budget"><span>💰</span> Budget Management</a>
+        <a href="/savings_goals"><span>🎯</span> Savings Goal Tracker</a>
+        <a href="/financial_health"><span>💚</span> Financial Health</a>
+        <a href="/spending_prediction"><span>🤖</span> Spending Prediction</a>
+        <a href="/insights"><span>✨</span> AI Insights</a>
+        <a href="/monthly_report" class="active"><span>📅</span> Monthly Report</a>
+        <a href="/"><span>🚪</span> Logout</a>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+
+        <div class="topbar">
+            <div>
+                <h2>Monthly Financial Report</h2>
+                <p>Your monthly income, expenses and savings overview.</p>
+            </div>
+            <span class="profile">AB</span>
+        </div>
+
+        <!-- MONTHLY REPORT TABLE -->
+        <div class="analytics-card monthly-report-card">
+
+            <h3>📅 Monthly Transaction Summary</h3>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Month</th>
+                            <th>Income</th>
+                            <th>Expenses</th>
+                            <th>Savings</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for report in reports %}
+                        <tr>
+                            <td>{{ report.month }}</td>
+                            <td>₹{{ "%.2f"|format(report.income) }}</td>
+                            <td>₹{{ "%.2f"|format(report.expenses) }}</td>
+                            <td>₹{{ "%.2f"|format(report.savings) }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="4">No monthly records available.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

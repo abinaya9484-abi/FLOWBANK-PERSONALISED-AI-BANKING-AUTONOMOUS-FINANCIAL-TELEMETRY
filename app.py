@@ -6,6 +6,7 @@ from flask import (
 import sqlite3
 import os
 from gmail_auth import send_otp_email as send_gmail_otp_email
+from gmail_auth import send_transaction_email as send_transaction_alert
 import smtplib
 import base64
 from google.oauth2.credentials import Credentials
@@ -584,9 +585,33 @@ def transactions():
                 category, expense_category, user_id
             ))
             connection.commit()
+
+            user = connection.execute(
+                "SELECT name, email FROM users WHERE id=?",
+                (user_id,)
+            ).fetchone()
+
             connection.close()
 
-            flash("Transaction added successfully.", "success")
+            try:
+                send_transaction_alert(
+                    user["email"],
+                    user["name"],
+                    description,
+                    amount,
+                    category,
+                    date_value
+                )
+                flash(
+                    "Transaction added successfully. Email alert sent!",
+                    "success"
+                )
+            except Exception:
+                app.logger.exception("Transaction email alert failed")
+                flash(
+                    "Transaction added successfully, but email alert could not be sent.",
+                    "warning"
+                )
         except (ValueError, KeyError):
             flash("Please enter valid transaction details.", "error")
 

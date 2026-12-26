@@ -53,3 +53,38 @@ def send_otp_email(receiver_email, otp):
         userId="me",
         body={"raw": encoded_message}
     ).execute()
+def send_transaction_email(
+    receiver_email, user_name, description,
+    amount, category, transaction_date
+):
+    service = get_gmail_service()
+
+    msg = EmailMessage()
+    msg["To"] = receiver_email
+    msg["Subject"] = f"FLOWBANK - {category} Transaction Alert"
+
+    msg.set_content(f"""
+Hello {user_name},
+
+Your FLOWBANK transaction has been recorded successfully.
+
+Transaction Details:
+Type: {category}
+Description: {description}
+Amount: Rs. {amount:.2f}
+Date: {transaction_date}
+Status: Completed
+
+Thank you for using FLOWBANK!
+
+FLOWBANK Team
+""")
+
+    encoded_message = base64.urlsafe_b64encode(
+        msg.as_bytes()
+    ).decode()
+
+    service.users().messages().send(
+        userId="me",
+        body={"raw": encoded_message}
+    ).execute()

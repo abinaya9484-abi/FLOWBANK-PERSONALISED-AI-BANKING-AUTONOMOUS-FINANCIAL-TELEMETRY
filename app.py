@@ -427,7 +427,6 @@ def register():
 
         connection.commit()
         connection.close()
-
         session.clear()
         session["user_id"] = new_user_id
         session["user_name"] = name
@@ -468,13 +467,12 @@ def login():
     return render_template("login.html")
 
 
-# LOGOUT
 @app.route("/logout")
-@login_required
 def logout():
     session.clear()
     flash("You have been logged out successfully.", "success")
     return redirect(url_for("login"))
+
 
 
 # DASHBOARD

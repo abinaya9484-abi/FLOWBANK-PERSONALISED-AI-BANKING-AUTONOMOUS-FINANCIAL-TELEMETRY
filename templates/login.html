@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLOWBANK | Login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #07152e, #102c52);
+            color: white;
+        }
+
+        .login-box {
+            width: 380px;
+            padding: 40px;
+            background: #142b49;
+            border: 1px solid #245078;
+            border-radius: 18px;
+            box-shadow: 0 10px 35px #0008;
+        }
+
+        h1 {
+            text-align: center;
+            color: #38d9ff;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #b8c9dc;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #42617f;
+            border-radius: 8px;
+            background: #0b1d34;
+            color: white;
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            border: none;
+            border-radius: 8px;
+            background: #16c5e8;
+            color: #07152e;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #65e5ff;
+        }
+
+        .links {
+            text-align: center;
+            margin-top: 22px;
+            color: #b8c9dc;
+        }
+
+        a {
+            color: #38d9ff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-box">
+        <h1>FLOWBANK</h1>
+        <p class="subtitle">Smart Personal Banking</p>
+
+        <form method="POST" action="{{ url_for('login') }}">
+            <label>Email Address</label>
+            <input type="email" name="email" placeholder="Enter your email" required>
+
+            <label>Password</label>
+            <div style="position: relative;">
+    <input
+        type="password"
+        id="password"
+        name="password"
+        placeholder="Enter your password"
+        required
+        style="padding-right: 45px;"
+    >
+
+    <span
+        onclick="togglePassword()"
+        style="position:absolute; right:15px; top:13px; cursor:pointer;"
+    >👁️</span>
+</div>
+
+<script>
+function togglePassword() {
+    const password = document.getElementById("password");
+
+    password.type =
+        password.type === "password" ? "text" : "password";
+}
+</script>
+
+            <button type="submit">LOGIN</button>
+        </form>
+        <p style="text-align:center; margin-top:15px;">
+    <a href="{{ url_for('forgot_password') }}"
+       style="color:#00d4aa; text-decoration:none;">
+        Forgot Password?
+    </a>
+</p>
+
+        <div class="links">
+            Don't have an account?
+            <a href="{{ url_for('register') }}">Register</a>
+        </div>
+    </div>
+
+</body>
+</html>

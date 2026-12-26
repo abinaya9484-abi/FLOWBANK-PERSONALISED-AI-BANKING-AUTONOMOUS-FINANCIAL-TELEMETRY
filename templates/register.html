@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLOWBANK | Register</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #07152e, #102c52);
+            color: white;
+            padding: 20px;
+        }
+
+        .register-box {
+            width: 400px;
+            padding: 38px;
+            background: #142b49;
+            border: 1px solid #245078;
+            border-radius: 18px;
+            box-shadow: 0 10px 35px #0008;
+        }
+
+        h1 {
+            text-align: center;
+            color: #38d9ff;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #b8c9dc;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 14px 0 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #42617f;
+            border-radius: 8px;
+            background: #0b1d34;
+            color: white;
+            outline: none;
+        }
+
+        .password-box {
+            position: relative;
+        }
+
+        .password-box input {
+            padding-right: 48px;
+        }
+
+        .eye {
+            position: absolute;
+            right: 14px;
+            top: 12px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 24px;
+            border: none;
+            border-radius: 8px;
+            background: #16c5e8;
+            color: #07152e;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #65e5ff;
+        }
+
+        .links {
+            text-align: center;
+            margin-top: 22px;
+            color: #b8c9dc;
+        }
+
+        a {
+            color: #38d9ff;
+            text-decoration: none;
+        }
+
+        .message {
+            color: #ffb4b4;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="register-box">
+
+        <h1>FLOWBANK</h1>
+        <p class="subtitle">Create Your Account</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <p class="message">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('register') }}">
+
+            <label>Full Name</label>
+            <input type="text" name="name"
+                   placeholder="Enter your name" required>
+
+            <label>Email Address</label>
+            <input type="email" name="email"
+                   placeholder="Enter your email" required>
+
+            <label>Password</label>
+            <div class="password-box">
+                <input type="password" id="password"
+                       name="password" placeholder="Create password"
+                       minlength="8" required>
+                <span class="eye" onclick="togglePassword('password', this)">👁️</span>
+            </div>
+
+            <label>Confirm Password</label>
+            <div class="password-box">
+                <input type="password" id="confirm_password"
+                       name="confirm_password"
+                       placeholder="Confirm password"
+                       minlength="8" required>
+                <span class="eye" onclick="togglePassword('confirm_password', this)">👁️</span>
+            </div>
+
+            <button type="submit">CREATE ACCOUNT</button>
+
+        </form>
+
+        <div class="links">
+            Already have an account?
+            <a href="{{ url_for('login') }}">Login</a>
+        </div>
+
+    </div>
+
+    <script>
+    function togglePassword(id, eye) {
+        const field = document.getElementById(id);
+
+        if (field.type === "password") {
+            field.type = "text";
+            eye.textContent = "🙈";
+        } else {
+            field.type = "password";
+            eye.textContent = "👁️";
+        }
+    }
+
+    document.querySelector("form").addEventListener("submit", function(event) {
+        const password = document.getElementById("password").value;
+        const confirmPassword = document.getElementById("confirm_password").value;
+
+        if (password !== confirmPassword) {
+            event.preventDefault();
+            alert("Password and Confirm Password do not match!");
+        }
+    });
+</script>
+</body>
+</html>

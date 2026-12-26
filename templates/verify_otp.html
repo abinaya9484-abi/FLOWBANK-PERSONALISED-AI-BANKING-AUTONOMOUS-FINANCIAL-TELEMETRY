@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLOWBANK | Verify OTP</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #071426;
+            color: white;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 400px;
+            padding: 35px;
+            background: #10243d;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #00d4aa;
+            margin-bottom: 12px;
+        }
+
+        p {
+            color: #b8c7d9;
+            margin-bottom: 25px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 20px;
+            border: 1px solid #34506d;
+            border-radius: 8px;
+            background: #071426;
+            color: white;
+            font-size: 18px;
+            text-align: center;
+            letter-spacing: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #00d4aa;
+            color: #071426;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        a {
+            display: block;
+            margin-top: 20px;
+            color: #00d4aa;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>VERIFY OTP</h2>
+
+    <p>Enter the 6-digit OTP sent to your registered email.</p>
+
+    <form method="POST" action="{{ url_for('verify_otp') }}">
+
+        <input
+            type="text"
+            name="otp"
+            placeholder="Enter OTP"
+            maxlength="6"
+            pattern="[0-9]{6}"
+            inputmode="numeric"
+            required
+        >
+
+        <button type="submit">VERIFY OTP</button>
+
+    </form>
+
+    <a href="{{ url_for('forgot_password') }}">Request New OTP</a>
+
+</div>
+
+</body>
+</html>

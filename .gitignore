@@ -28,3 +28,8 @@ Thumbs.db
 
 # Log files
 *.log
+FLOWBANK BACKUP/
+*.db
+.env
+credentials.json
+token.json
